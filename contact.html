@@ -1,162 +1,1078 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - Arifuzzaman Shaon</title>
+
+  <title>Contact | Arifuzzaman Shaon</title>
+
+  <meta
+    name="description"
+    content="Contact information and social media profiles of Arifuzzaman Shaon."
+  >
+
+  <meta
+    name="author"
+    content="Arifuzzaman Shaon"
+  >
+
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-align: center;
-      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-      color: white;
+
+    /* =========================================
+       ROOT VARIABLES
+    ========================================= */
+
+    :root {
+      --primary: #00b4d8;
+      --primary-dark: #0077b6;
+
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.80);
+
+      --line: rgba(255, 255, 255, 0.18);
+
+      --card-bg: rgba(255, 255, 255, 0.08);
+
+      --shadow: rgba(0, 0, 0, 0.25);
+    }
+
+
+    /* =========================================
+       RESET
+    ========================================= */
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    /* =========================================
+       BODY
+    ========================================= */
+
+    body {
+
+      min-height: 100vh;
+
+      font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+
+      color: var(--text);
+
+      background: linear-gradient(
+        to right,
+        #0f2027,
+        #203a43,
+        #2c5364
+      );
+
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
+
+      text-align: center;
     }
+
+
+    /* =========================================
+       LEFT SIDE NAVIGATION
+    ========================================= */
+
+    .side-nav {
+
+      position: fixed;
+
+      top: 25px;
+      left: 20px;
+
+      display: flex;
+      flex-direction: column;
+
+      gap: 10px;
+
+      z-index: 1000;
+    }
+
+
+    .side-nav a {
+
+      display: block;
+
+      min-width: 115px;
+
+      padding: 10px 16px;
+
+      border-radius: 25px;
+
+      background: var(--primary);
+
+      color: #ffffff;
+
+      text-decoration: none;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      box-shadow:
+        0 6px 15px var(--shadow);
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+
+    .side-nav a:hover {
+
+      background: var(--primary-dark);
+
+      transform: translateX(4px);
+
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.32);
+    }
+
+
+    .side-nav a.active {
+
+      background: var(--primary-dark);
+    }
+
+
+    /* =========================================
+       HEADER
+    ========================================= */
 
     header {
-      padding: 30px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 40px 18px 18px;
     }
+
+
+    /* =========================================
+       PROFILE PHOTO
+    ========================================= */
+
+    .profile-img {
+
+      width: 150px;
+      height: 150px;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      border: 3px solid var(--primary);
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+
+    /* =========================================
+       NAME
+    ========================================= */
 
     h1 {
-      margin: 0;
+
+      margin-top: 14px;
+
       font-size: 28px;
-      color: #00b4d8;
+
+      letter-spacing: 0.3px;
     }
 
-    .btn {
-      background-color: #00b4d8;
-      color: white;
-      padding: 10px 25px;
-      border: none;
-      border-radius: 25px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: background 0.3s;
-      margin-top: 15px;
-      display: inline-block;
+
+    /* =========================================
+       DESIGNATION
+    ========================================= */
+
+    .subtitle {
+
+      margin-top: 6px;
+
+      font-size: 14.5px;
+
+      line-height: 1.5;
+
+      color: var(--muted);
     }
 
-    .btn:hover {
-      background-color: #0077b6;
+
+    /* =========================================
+       SOCIAL MEDIA ICONS
+    ========================================= */
+
+    .social-icons {
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      gap: 14px;
+
+      margin: 22px 0 12px;
+
+      flex-wrap: wrap;
     }
+
+
+    .social-icons a {
+
+      width: 44px;
+      height: 44px;
+
+      border-radius: 50%;
+
+      background: #ffffff;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+
+    .social-icons a:hover {
+
+      transform: translateY(-3px);
+
+      background: var(--primary);
+
+      box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.25);
+    }
+
+
+    .social-icons img {
+
+      width: 22px;
+      height: 22px;
+
+      filter: none;
+    }
+
+
+    .social-icons a:hover img {
+
+      filter: invert(1);
+    }
+
+
+    /* =========================================
+       MAIN CONTENT
+    ========================================= */
+
+    main {
+
+      flex: 1;
+
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 18px 18px 28px;
+
+      text-align: center;
+    }
+
+
+    /* =========================================
+       CONTACT SECTION
+    ========================================= */
 
     section {
-      max-width: 600px;
+
       width: 90%;
-      margin: 20px auto;
-      background: rgba(255,255,255,0.1);
-      border-radius: 15px;
+      max-width: 650px;
+
+      margin: 0 auto;
+
       padding: 25px;
-      text-align: left;
+
+      background: var(--card-bg);
+
+      border: 1px solid var(--line);
+
+      border-radius: 15px;
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15);
     }
+
 
     h2 {
-      color: #00b4d8;
-      margin-bottom: 15px;
-      text-align: center;
+
+      color: var(--primary);
+
+      font-size: 22px;
+
+      margin-bottom: 18px;
+
+      padding-bottom: 9px;
+
+      border-bottom:
+        1px solid var(--line);
     }
 
-    p {
+
+    /* =========================================
+       CONTACT INFORMATION
+    ========================================= */
+
+    .contact-info {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 12px;
+    }
+
+
+    .contact-item {
+
+      font-size: 15px;
+
       line-height: 1.6;
-      font-size: 16px;
-      text-align: center;
+
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    a {
-      color: #00b4d8;
+
+    .contact-label {
+
+      font-weight: 700;
+
+      color: var(--primary);
+    }
+
+
+    .contact-item a {
+
+      color: #ffffff;
+
       text-decoration: none;
+
+      overflow-wrap: anywhere;
+
+      transition:
+        color 0.2s ease;
     }
 
-    a:hover {
+
+    .contact-item a:hover {
+
+      color: var(--primary);
+
       text-decoration: underline;
     }
 
-    .social-icons {
-      margin-top: 20px;
-      text-align: center;
+
+    /* =========================================
+       SOCIAL SECTION
+    ========================================= */
+
+    .social-title {
+
+      margin-top: 25px;
+
+      margin-bottom: 14px;
+
+      color: var(--primary);
+
+      font-size: 17px;
+
+      font-weight: 700;
     }
 
-    .social-icons a {
-      margin: 0 10px;
-      display: inline-block;
+
+    .contact-social-icons {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 14px;
+
+      flex-wrap: wrap;
     }
 
-    .social-icons img {
-      width: 32px;
-      height: 32px;
-      background-color: white;
+
+    .contact-social-icons a {
+
+      width: 45px;
+      height: 45px;
+
       border-radius: 50%;
-      padding: 5px;
-      transition: transform 0.2s;
+
+      background: #ffffff;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
     }
 
-    .social-icons img:hover {
-      transform: scale(1.2);
+
+    .contact-social-icons a:hover {
+
+      background: var(--primary);
+
+      transform: translateY(-3px);
     }
+
+
+    .contact-social-icons img {
+
+      width: 23px;
+      height: 23px;
+    }
+
+
+    .contact-social-icons a:hover img {
+
+      filter: invert(1);
+    }
+
+
+    /* =========================================
+       FOOTER
+    ========================================= */
 
     footer {
-      margin-top: auto;
-      padding: 20px;
-      font-size: 14px;
-      color: #ccc;
+
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 16px 18px 22px;
+
+      font-size: 13px;
+
+      line-height: 1.5;
+
+      color:
+        rgba(255, 255, 255, 0.65);
+
       text-align: center;
     }
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 24px;
+
+    /* =========================================
+       TABLET
+    ========================================= */
+
+    @media (max-width: 800px) {
+
+      .side-nav {
+
+        top: 18px;
+        left: 12px;
       }
-      .btn {
-        font-size: 15px;
-        padding: 8px 18px;
+
+
+      .side-nav a {
+
+        min-width: 100px;
+
+        padding: 9px 13px;
+
+        font-size: 12px;
+      }
+
+
+      header {
+
+        padding-top: 35px;
       }
     }
+
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+      .side-nav {
+
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 6px;
+
+        padding: 12px 10px 0;
+      }
+
+
+      .side-nav a {
+
+        min-width: auto;
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+      }
+
+
+      .side-nav a:hover {
+
+        transform: translateY(-2px);
+      }
+
+
+      header {
+
+        padding-top: 22px;
+      }
+
+
+      .profile-img {
+
+        width: 125px;
+        height: 125px;
+      }
+
+
+      h1 {
+
+        font-size: 22px;
+      }
+
+
+      .subtitle {
+
+        font-size: 13px;
+      }
+
+
+      .social-icons {
+
+        gap: 10px;
+
+        margin-top: 18px;
+      }
+
+
+      .social-icons a {
+
+        width: 40px;
+        height: 40px;
+      }
+
+
+      .social-icons img {
+
+        width: 20px;
+        height: 20px;
+      }
+
+
+      main {
+
+        padding-top: 12px;
+      }
+
+
+      section {
+
+        width: 94%;
+
+        padding: 20px 16px;
+      }
+
+
+      h2 {
+
+        font-size: 20px;
+      }
+
+
+      .contact-item {
+
+        font-size: 14px;
+      }
+    }
+
+
+    /* =========================================
+       SMALL MOBILE
+    ========================================= */
+
+    @media (max-width: 400px) {
+
+      .side-nav a {
+
+        padding: 7px 10px;
+
+        font-size: 10px;
+      }
+
+
+      .profile-img {
+
+        width: 115px;
+        height: 115px;
+      }
+
+
+      h1 {
+
+        font-size: 20px;
+      }
+
+
+      .subtitle {
+
+        font-size: 12px;
+      }
+
+
+      section {
+
+        width: 96%;
+
+        padding: 18px 13px;
+      }
+
+
+      .contact-item {
+
+        font-size: 13px;
+      }
+
+
+      footer {
+
+        font-size: 12px;
+      }
+    }
+
   </style>
 </head>
+
+
 <body>
 
-  <header>
-    <h1>📧 Contact Me</h1>
-    <a href="index.html" class="btn">🏠 Back to Home</a>
-  </header>
 
-  <section>
-    <h2>Get in Touch</h2>
-    <p>Email: <a href="mailto:hr.arifuzzamanshaon@gmail.com">hr.arifuzzamanshaon@gmail.com</a></p>
-    <p>Instagram: <a href="https://www.instagram.com/arifuzzamanshaon" target="_blank">@arifuzzamanshaon</a></p>
-    <p>Facebook: <a href="https://www.facebook.com/thearifuzzamanshaon" target="_blank">Arifuzzaman Shaon</a></p>
+  <!-- =========================================
+       LEFT SIDE NAVIGATION
+  ========================================= -->
+
+  <nav
+    class="side-nav"
+    aria-label="Main Navigation"
+  >
+
+    <a href="index.html">
+      🏠 Home
+    </a>
+
+    <a href="education.html">
+      🎓 Education
+    </a>
+
+    <a href="experience.html">
+      💼 Experience
+    </a>
+
+    <a
+      href="contact.html"
+      class="active"
+      aria-current="page"
+    >
+      📧 Contact
+    </a>
+
+  </nav>
+
+
+  <!-- =========================================
+       PROFILE HEADER
+  ========================================= -->
+
+  <header>
+
+    <img
+      src="profile.png"
+      alt="Portrait of Arifuzzaman Shaon"
+      class="profile-img"
+    >
+
+
+    <h1>
+      Arifuzzaman Shaon
+    </h1>
+
+
+    <p class="subtitle">
+      Welfare Officer | PGD-HRM | MBA-HRM
+      <br>
+      Dighalsingha, Chowgacha, Jashore, Bangladesh
+    </p>
+
+
+    <!-- =====================================
+         SOCIAL MEDIA BUTTONS
+    ====================================== -->
 
     <div class="social-icons">
-      <a href="https://www.facebook.com/Md.Arifuzzamanshaon" target="_blank">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook">
+
+
+      <!-- Facebook -->
+
+      <a
+        href="https://www.facebook.com/thearifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"
+          alt="Facebook"
+        >
+
       </a>
-      <a href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn">
+
+
+      <!-- Instagram -->
+
+      <a
+        href="https://www.instagram.com/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+          alt="Instagram"
+        >
+
       </a>
-      <a href="https://about.me/arifuzzamanshaon" target="_blank">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg" alt="About.me">
+
+
+      <!-- LinkedIn -->
+
+      <a
+        href="https://www.linkedin.com/in/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg"
+          alt="LinkedIn"
+        >
+
       </a>
-      <a href="https://www.instagram.com/arifuzzamanshaon" target="_blank">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram">
+
+
+      <!-- About.me -->
+
+      <a
+        href="https://about.me/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="About.me"
+      >
+
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg"
+          alt="About.me"
+        >
+
       </a>
-      <a href="mailto:hr.arifuzzamanshaon@gmail.com">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Email">
+
+
+      <!-- Email -->
+
+      <a
+        href="mailto:hr.arifuzzamanshaon@gmail.com"
+        aria-label="Email"
+      >
+
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"
+          alt="Email"
+        >
+
       </a>
+
     </div>
-  </section>
+
+  </header>
+
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================= -->
+
+  <main>
+
+    <section aria-labelledby="contact-title">
+
+      <h2 id="contact-title">
+        Get in Touch
+      </h2>
+
+
+      <div class="contact-info">
+
+
+        <!-- EMAIL -->
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            📧 Email:
+          </span>
+
+          <a
+            href="mailto:hr.arifuzzamanshaon@gmail.com"
+          >
+            hr.arifuzzamanshaon@gmail.com
+          </a>
+
+        </div>
+
+
+        <!-- INSTAGRAM -->
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            📷 Instagram:
+          </span>
+
+          <a
+            href="https://www.instagram.com/arifuzzamanshaon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @arifuzzamanshaon
+          </a>
+
+        </div>
+
+
+        <!-- FACEBOOK -->
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            📘 Facebook:
+          </span>
+
+          <a
+            href="https://www.facebook.com/thearifuzzamanshaon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Arifuzzaman Shaon
+          </a>
+
+        </div>
+
+
+        <!-- LINKEDIN -->
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            💼 LinkedIn:
+          </span>
+
+          <a
+            href="https://www.linkedin.com/in/arifuzzamanshaon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Arifuzzaman Shaon
+          </a>
+
+        </div>
+
+
+        <!-- ABOUT.ME -->
+
+        <div class="contact-item">
+
+          <span class="contact-label">
+            🌐 About.me:
+          </span>
+
+          <a
+            href="https://about.me/arifuzzamanshaon"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            about.me/arifuzzamanshaon
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================
+           SOCIAL MEDIA SECTION
+      ====================================== -->
+
+      <div class="social-title">
+        Connect With Me
+      </div>
+
+
+      <div class="contact-social-icons">
+
+
+        <!-- Facebook -->
+
+        <a
+          href="https://www.facebook.com/thearifuzzamanshaon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"
+            alt="Facebook"
+          >
+
+        </a>
+
+
+        <!-- LinkedIn -->
+
+        <a
+          href="https://www.linkedin.com/in/arifuzzamanshaon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg"
+            alt="LinkedIn"
+          >
+
+        </a>
+
+
+        <!-- About.me -->
+
+        <a
+          href="https://about.me/arifuzzamanshaon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="About.me"
+        >
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg"
+            alt="About.me"
+          >
+
+        </a>
+
+
+        <!-- Instagram -->
+
+        <a
+          href="https://www.instagram.com/arifuzzamanshaon"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+        >
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+            alt="Instagram"
+          >
+
+        </a>
+
+
+        <!-- Email -->
+
+        <a
+          href="mailto:hr.arifuzzamanshaon@gmail.com"
+          aria-label="Email"
+        >
+
+          <img
+            src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"
+            alt="Email"
+          >
+
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
 
   <footer>
     © 2026 Arifuzzaman Shaon | All Rights Reserved
   </footer>
+
 
 </body>
 </html>
