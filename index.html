@@ -1,226 +1,592 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Arifuzzaman Shaon - Portfolio</title>
-  <meta name="description" content="Portfolio of Arifuzzaman Shaon – Welfare Officer | PGD-HRM | MBA-HRM" />
+  <meta name="description" content="Portfolio of Arifuzzaman Shaon – Welfare Officer | PGD-HRM | MBA-HRM">
+  <meta name="author" content="Arifuzzaman Shaon">
 
   <style>
-    :root{
-      --primary:#00b4d8;
-      --primary-dark:#0077b6;
-      --text:#ffffff;
-      --muted:rgba(255,255,255,.80);
+    :root {
+      --primary: #00b4d8;
+      --primary-dark: #0077b6;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.80);
+      --line: rgba(255, 255, 255, 0.18);
     }
 
-    *{ box-sizing:border-box; margin:0; padding:0; }
-
-    body{
-      font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-      min-height:100vh;
-      color:var(--text);
-      text-align:center;
-      background:linear-gradient(to right, #0f2027, #203a43, #2c5364);
-      display:flex;
-      flex-direction:column;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    /* Layout containers */
-    header, main, footer{
-      width:100%;
-      max-width:980px;
-      margin:0 auto;
-      padding-left:18px;
-      padding-right:18px;
+    html {
+      scroll-behavior: smooth;
     }
 
-    header{ padding-top:40px; padding-bottom:18px; }
+    body {
+      min-height: 100vh;
 
-    .profile-img{
-      width:150px;
-      height:150px;
-      border-radius:50%;
-      object-fit:cover;
-      border:3px solid var(--primary);
-      box-shadow:0 10px 25px rgba(0,0,0,.35);
+      font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+
+      color: var(--text);
+
+      background: linear-gradient(
+        to right,
+        #0f2027,
+        #203a43,
+        #2c5364
+      );
+
+      display: flex;
+      flex-direction: column;
+      text-align: center;
     }
 
-    h1{
-      margin-top:14px;
-      font-size:28px;
-      letter-spacing:.3px;
+    /* =========================================
+       LEFT SIDE NAVIGATION
+    ========================================= */
+
+    .side-nav {
+      position: fixed;
+      top: 25px;
+      left: 20px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      z-index: 1000;
     }
 
-    .subtitle{
-      margin-top:6px;
-      font-size:14.5px;
-      line-height:1.45;
-      color:var(--muted);
+    .side-nav a {
+      display: block;
+
+      min-width: 115px;
+
+      padding: 10px 16px;
+
+      border-radius: 25px;
+
+      background: var(--primary);
+      color: #ffffff;
+
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
-    /* Social Icons */
-    .social-icons{
-      display:flex;
-      justify-content:center;
-      gap:14px;
-      margin:22px 0 12px;
-      flex-wrap:wrap;
+    .side-nav a:hover {
+      background: var(--primary-dark);
+      transform: translateX(4px);
+
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.32);
     }
 
-    .social-icons a{
-      width:44px;
-      height:44px;
-      border-radius:50%;
-      background:#fff;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-      transition:transform .2s ease, background .2s ease;
+    .side-nav a.active {
+      background: var(--primary-dark);
     }
 
-    .social-icons a:hover{
-      transform:translateY(-2px);
-      background:var(--primary);
+    /* =========================================
+       HEADER
+    ========================================= */
+
+    header {
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 40px 18px 18px;
     }
 
-    .social-icons img{
-      width:22px;
-      height:22px;
-      /* Simple-icons are black; keep black on white */
-      filter:none;
+    /* =========================================
+       PROFILE PHOTO
+    ========================================= */
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      border: 3px solid var(--primary);
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
-    .social-icons a:hover img{
-      /* Make icon white on blue background */
-      filter:invert(1);
+    /* =========================================
+       NAME
+    ========================================= */
+
+    h1 {
+      margin-top: 14px;
+
+      font-size: 28px;
+
+      letter-spacing: 0.3px;
     }
 
-    /* Buttons */
-    .btn-container{ margin:18px 0 6px; }
+    /* =========================================
+       DESIGNATION
+    ========================================= */
 
-    .btn{
-      display:inline-block;
-      margin:8px 7px;
-      padding:12px 22px;
-      border-radius:999px;
-      text-decoration:none;
-      font-weight:700;
-      font-size:14px;
-      color:#fff;
-      background:var(--primary);
-      transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
-      box-shadow:0 8px 18px rgba(0,0,0,.25);
+    .subtitle {
+      margin-top: 6px;
+
+      font-size: 14.5px;
+
+      line-height: 1.5;
+
+      color: var(--muted);
     }
 
-    .btn:hover{
-      background:var(--primary-dark);
-      transform:translateY(-1px);
-      box-shadow:0 10px 22px rgba(0,0,0,.30);
+    /* =========================================
+       SOCIAL MEDIA
+    ========================================= */
+
+    .social-icons {
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 14px;
+
+      margin: 22px 0 12px;
+
+      flex-wrap: wrap;
     }
 
-    /* Main content - NO BOX / NO CARD */
-    main{
-      flex:1;
-      padding-top:18px;
-      padding-bottom:24px;
+    .social-icons a {
+      width: 44px;
+      height: 44px;
+
+      border-radius: 50%;
+
+      background: #ffffff;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
-    section{
-      text-align:left;
-      max-width:850px;
-      margin:0 auto;
-      padding:0;          /* no “boxy” padding background */
-      background:none;    /* remove card background */
-      border:none;        /* remove border */
-      box-shadow:none;    /* remove shadow */
-      border-radius:0;    /* remove rounded edges */
+    .social-icons a:hover {
+      transform: translateY(-3px);
+
+      background: var(--primary);
+
+      box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.25);
     }
 
-    h2{
-      color:var(--primary);
-      font-size:22px;
-      margin-bottom:10px;
-      border-bottom:1px solid rgba(255,255,255,.18);
-      padding-bottom:8px;
+    .social-icons img {
+      width: 22px;
+      height: 22px;
+
+      filter: none;
     }
 
-    section p{
-      font-size:15px;
-      line-height:1.7;
-      color:rgba(255,255,255,.92);
-      margin-top:10px;
+    .social-icons a:hover img {
+      filter: invert(1);
     }
 
-    footer{
-      padding:16px 18px 22px;
-      font-size:13px;
-      color:rgba(255,255,255,.65);
+    /* =========================================
+       MAIN CONTENT
+    ========================================= */
+
+    main {
+      flex: 1;
+
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 18px 18px 28px;
     }
 
-    @media (max-width:600px){
-      header{ padding-top:28px; }
-      h1{ font-size:22px; }
-      .subtitle{ font-size:13px; }
-      .btn{ padding:10px 16px; font-size:13px; margin:6px 5px; }
-      section{ text-align:left; }
+    section {
+      max-width: 850px;
+
+      margin: 0 auto;
+
+      text-align: left;
     }
+
+    h2 {
+      color: var(--primary);
+
+      font-size: 22px;
+
+      margin-bottom: 10px;
+
+      padding-bottom: 8px;
+
+      border-bottom:
+        1px solid var(--line);
+    }
+
+    section p {
+      margin-top: 10px;
+
+      font-size: 15px;
+
+      line-height: 1.7;
+
+      color:
+        rgba(255, 255, 255, 0.92);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    footer {
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 16px 18px 22px;
+
+      font-size: 13px;
+
+      color:
+        rgba(255, 255, 255, 0.65);
+
+      text-align: center;
+    }
+
+    /* =========================================
+       TABLET
+    ========================================= */
+
+    @media (max-width: 800px) {
+
+      .side-nav {
+        top: 18px;
+        left: 12px;
+      }
+
+      .side-nav a {
+        min-width: 100px;
+
+        padding: 9px 13px;
+
+        font-size: 12px;
+      }
+
+      header {
+        padding-top: 35px;
+      }
+    }
+
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+      .side-nav {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 6px;
+
+        padding: 12px 10px 0;
+      }
+
+      .side-nav a {
+        min-width: auto;
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+      }
+
+      .side-nav a:hover {
+        transform: translateY(-2px);
+      }
+
+      header {
+        padding-top: 22px;
+      }
+
+      .profile-img {
+        width: 125px;
+        height: 125px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+      }
+
+      .social-icons {
+        gap: 10px;
+
+        margin-top: 18px;
+      }
+
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+      }
+
+      .social-icons img {
+        width: 20px;
+        height: 20px;
+      }
+
+      main {
+        padding-top: 12px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      section p {
+        font-size: 14px;
+      }
+    }
+
+    /* =========================================
+       SMALL MOBILE
+    ========================================= */
+
+    @media (max-width: 400px) {
+
+      .side-nav a {
+        padding: 7px 10px;
+
+        font-size: 10px;
+      }
+
+      .profile-img {
+        width: 115px;
+        height: 115px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+    }
+
   </style>
 </head>
 
 <body>
-  <header>
-    <!-- Put profile.png in the same folder as this index.html -->
-    <img src="profile.png" alt="Portrait of Arifuzzaman Shaon" class="profile-img" />
 
-    <h1>Arifuzzaman Shaon</h1>
+  <!-- =========================================
+       LEFT SIDE NAVIGATION
+  ========================================= -->
+
+  <nav class="side-nav" aria-label="Main Navigation">
+
+    <a href="index.html" class="active">
+      🏠 Home
+    </a>
+
+    <a href="education.html">
+      🎓 Education
+    </a>
+
+    <a href="experience.html">
+      💼 Experience
+    </a>
+
+    <a href="contact.html">
+      📧 Contact
+    </a>
+
+  </nav>
+
+
+  <!-- =========================================
+       PROFILE HEADER
+  ========================================= -->
+
+  <header>
+
+    <img
+      src="profile.png"
+      alt="Portrait of Arifuzzaman Shaon"
+      class="profile-img"
+    >
+
+    <h1>
+      Arifuzzaman Shaon
+    </h1>
+
     <p class="subtitle">
-      Welfare Officer | PGD-HRM | MBA-HRM<br />
+      Welfare Officer | PGD-HRM | MBA-HRM
+      <br>
       Dighalsingha, Chowgacha, Jashore, Bangladesh
     </p>
 
+
+    <!-- =====================================
+         SOCIAL MEDIA BUTTONS
+    ====================================== -->
+
     <div class="social-icons">
-      <a href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" />
+
+      <a
+        href="https://www.facebook.com/thearifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"
+          alt="Facebook"
+        >
       </a>
 
-      <a href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" />
+
+      <a
+        href="https://www.instagram.com/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+          alt="Instagram"
+        >
       </a>
 
-      <a href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" />
+
+      <a
+        href="https://www.linkedin.com/in/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg"
+          alt="LinkedIn"
+        >
       </a>
 
-      <a href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="About.me">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg" alt="About.me" />
+
+      <a
+        href="https://about.me/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="About.me"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg"
+          alt="About.me"
+        >
       </a>
 
-      <a href="mailto:hr.arifuzzamanshaon@gmail.com" aria-label="Email">
-        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Gmail" />
+
+      <a
+        href="mailto:hr.arifuzzamanshaon@gmail.com"
+        aria-label="Email"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"
+          alt="Email"
+        >
       </a>
+
     </div>
 
-    <div class="btn-container">
-      <a href="education.html" class="btn">Education</a>
-      <a href="experience.html" class="btn">Experience</a>
-      <a href="contact.html" class="btn">Contact</a>
-    </div>
   </header>
 
+
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================= -->
+
   <main>
+
     <section>
-      <h2>About Me</h2>
+
+      <h2>
+        About Me
+      </h2>
+
       <p>
-        I’m Arifuzzaman Shaon, a dedicated HR professional currently serving as a Welfare Officer at AMANN Bangladesh Ltd. 
-        With a PGD-HRM and an MBA in HRM, I am committed to promoting employee welfare and supporting organizational growth. 
+        I’m Arifuzzaman Shaon, a dedicated HR professional
+        currently serving as a Welfare Officer at AMANN
+        Bangladesh Ltd. With a PGD-HRM and an MBA in HRM,
+        I am committed to promoting employee welfare and
+        supporting organizational growth.
       </p>
+
       <p>
-        My long-term vision is to grow into a strategic HR leader who creates meaningful value for both employees and the organization.
+        My long-term vision is to grow into a strategic HR
+        leader who creates meaningful value for both employees
+        and the organization.
       </p>
+
     </section>
+
   </main>
 
-  <footer>© 2026 Arifuzzaman Shaon | All Rights Reserved</footer>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+
+  <footer>
+    © 2026 Arifuzzaman Shaon | All Rights Reserved
+  </footer>
+
 </body>
 </html>
+```
