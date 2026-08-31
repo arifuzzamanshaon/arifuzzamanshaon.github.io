@@ -1,236 +1,446 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Work Experience - Arifuzzaman Shaon</title>
-  <meta name="description" content="Work experience of Arifuzzaman Shaon." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Work Experience | Arifuzzaman Shaon</title>
+  <meta name="description" content="Professional work experience of Arifuzzaman Shaon.">
+  <meta name="author" content="Arifuzzaman Shaon">
 
   <style>
-    :root{
-      --primary:#00b4d8;
-      --primary-dark:#0077b6;
-      --text:#ffffff;
-      --muted:rgba(260,260,260,.85);
+    :root {
+      --primary: #00b4d8;
+      --primary-dark: #0077b6;
 
-      --frame:rgba(260,260,260,.24);   /* outside border */
-      --grid: rgba(260,260,260,.17);   /* inside grid lines */
-      --line: rgba(260,260,260,.19);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.82);
+
+      --frame: rgba(255, 255, 255, 0.24);
+      --grid: rgba(255, 255, 255, 0.17);
+      --line: rgba(255, 255, 255, 0.19);
+
+      --shadow: rgba(0, 0, 0, 0.25);
     }
 
-    *{ box-sizing:border-box; margin:0; padding:0; }
-
-    body{
-      font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
-      min-height:100vh;
-      color:var(--text);
-      background:linear-gradient(to right, #0f2027, #203a43, #2c5364);
-      display:flex;
-      flex-direction:column;
-      text-align:center;
+    /* ===== Reset ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    header, main, footer{
-      width:100%;
-      max-width:980px;
-      margin:0 auto;
-      padding-left:18px;
-      padding-right:18px;
+    html {
+      scroll-behavior: smooth;
     }
 
-    header{
-      padding-top:40px;
-      padding-bottom:12px;
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+
+      font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        Arial,
+        sans-serif;
+
+      color: var(--text);
+      background: linear-gradient(
+        135deg,
+        #0f2027,
+        #203a43,
+        #2c5364
+      );
+
+      text-align: center;
     }
 
-    h1{
-      margin-top:8px;
-      font-size:28px;
-      letter-spacing:.3px;
+    /* ===== Common Width ===== */
+    header,
+    main,
+    footer {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding-left: 18px;
+      padding-right: 18px;
     }
 
-    .subtitle{
-      margin-top:6px;
-      font-size:14.5px;
-      line-height:1.45;
-      color:var(--muted);
+    /* ===== Header ===== */
+    header {
+      padding-top: 40px;
+      padding-bottom: 14px;
     }
 
-    .btn-container{ margin:18px 0 6px; }
-
-    .btn{
-      display:inline-block;
-      margin:8px 7px;
-      padding:12px 22px;
-      border-radius:999px;
-      text-decoration:none;
-      font-weight:700;
-      font-size:14px;
-      color:#fff;
-      background:var(--primary);
-      transition:background .2s ease, transform .2s ease, box-shadow .2s ease;
-      box-shadow:0 8px 18px rgba(0,0,0,.25);
-    }
-    .btn:hover{
-      background:var(--primary-dark);
-      transform:translateY(-1px);
-      box-shadow:0 10px 22px rgba(0,0,0,.30);
+    h1 {
+      margin-top: 8px;
+      font-size: clamp(24px, 4vw, 30px);
+      font-weight: 800;
+      letter-spacing: 0.3px;
     }
 
-    main{
-      flex:1;
-      padding-top:18px;
-      padding-bottom:24px;
-      text-align:left;
+    .subtitle {
+      margin-top: 7px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--muted);
     }
 
-    /* No “boxy” section/card */
-    section{
-      max-width:900px;
-      margin:0 auto;
-      background:none;
-      border:none;
-      box-shadow:none;
-      border-radius:0;
-      padding:0;
+    /* ===== Navigation Buttons ===== */
+    .btn-container {
+      margin: 18px 0 6px;
     }
 
-    h2{
-      color:var(--primary);
-      font-size:22px;
-      margin-bottom:12px;
-      border-bottom:1px solid var(--line);
-      padding-bottom:8px;
+    .btn {
+      display: inline-block;
+      margin: 7px 5px;
+      padding: 11px 21px;
+
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+
+      color: #ffffff;
+      background: var(--primary);
+
+      box-shadow: 0 8px 18px var(--shadow);
+
+      transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
     }
 
-    /* ===== Table border FIX (proper outer border) ===== */
-    .table-frame{
-      border:1px solid var(--frame);
-      border-radius:12px;
-      overflow:hidden;      /* keeps rounded corners */
-      background:transparent;
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 11px 24px rgba(0, 0, 0, 0.32);
     }
 
-    table{
-      width:100%;
-      border-collapse:collapse;
-      table-layout:fixed;   /* forces fit to any screen width */
-      background:transparent;
+    .btn:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
     }
 
-    /* Column widths */
-    col.position { width:18%; }
-    col.org      { width:22%; }
-    col.duration { width:22%; }
-    col.location { width:48%; }
-
-    th, td{
-      border:1px solid var(--grid);
-      padding:12px 10px;
-      font-size:clamp(12px, 1.4vw, 14px);
-      line-height:1.35;
-      vertical-align:top;
-
-      /* no fills */
-      background:transparent;
-
-      /* allow wrapping so no horizontal scroll */
-      white-space:normal;
-      overflow-wrap:anywhere;
-      word-break:break-word;
-      hyphens:auto;
-
-      text-align:left;
+    /* ===== Main ===== */
+    main {
+      flex: 1;
+      padding-top: 18px;
+      padding-bottom: 28px;
+      text-align: left;
     }
 
-    th{
-      color:var(--primary);
-      font-weight:800;
-      text-align:center;
+    section {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    td.center{
-      text-align:center;
-      white-space:nowrap;
+    h2 {
+      margin-bottom: 13px;
+      padding-bottom: 9px;
+
+      color: var(--primary);
+      font-size: 22px;
+      font-weight: 800;
+
+      border-bottom: 1px solid var(--line);
     }
 
-    /* Remove borders at outside edges (frame handles outside border) */
-    th:first-child, td:first-child{ border-left:none; }
-    th:last-child,  td:last-child { border-right:none; }
-    thead tr:first-child th{ border-top:none; }
-    tbody tr:last-child  td{ border-bottom:none; }
+    /* ===== Table Frame ===== */
+    .table-frame {
+      width: 100%;
+      overflow: hidden;
 
-    footer{
-      padding:16px 18px 22px;
-      font-size:13px;
-      color:rgba(255,255,255,.65);
-      text-align:center;
+      border: 1px solid var(--frame);
+      border-radius: 12px;
+
+      background: rgba(255, 255, 255, 0.015);
     }
 
-    @media (max-width:600px){
-      header{ padding-top:28px; }
-      h1{ font-size:22px; }
-      .subtitle{ font-size:13px; }
-      .btn{ padding:10px 16px; font-size:13px; margin:6px 5px; }
-      th, td{ padding:10px 8px; }
+    /* ===== Table ===== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+
+      background: transparent;
+    }
+
+    /* Total = 100% */
+    col.position {
+      width: 18%;
+    }
+
+    col.org {
+      width: 22%;
+    }
+
+    col.duration {
+      width: 22%;
+    }
+
+    col.location {
+      width: 38%;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+
+      border: 1px solid var(--grid);
+
+      background: transparent;
+
+      font-size: clamp(12px, 1.4vw, 14px);
+      line-height: 1.4;
+
+      vertical-align: top;
+      text-align: left;
+
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      hyphens: auto;
+    }
+
+    th {
+      color: var(--primary);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    td.center {
+      text-align: center;
+    }
+
+    /* ===== Table Outer Border Cleanup ===== */
+    th:first-child,
+    td:first-child {
+      border-left: none;
+    }
+
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    thead tr:first-child th {
+      border-top: none;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ===== Hover Effect ===== */
+    tbody tr {
+      transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 16px 18px 22px;
+
+      font-size: 13px;
+      line-height: 1.5;
+
+      color: rgba(255, 255, 255, 0.65);
+      text-align: center;
+    }
+
+    /* ===== Mobile ===== */
+    @media (max-width: 700px) {
+      header {
+        padding-top: 30px;
+      }
+
+      main {
+        padding-top: 12px;
+      }
+
+      h2 {
+        font-size: 20px;
+      }
+
+      .btn {
+        padding: 10px 16px;
+        font-size: 13px;
+        margin: 5px 3px;
+      }
+
+      th,
+      td {
+        padding: 10px 7px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header,
+      main,
+      footer {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      header {
+        padding-top: 25px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+      }
+
+      .btn-container {
+        margin-top: 14px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 9px 13px;
+        font-size: 12px;
+      }
+
+      h2 {
+        font-size: 18px;
+      }
+
+      th,
+      td {
+        padding: 9px 6px;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      footer {
+        font-size: 12px;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <!-- ===== Header ===== -->
   <header>
     <h1>Work Experience</h1>
-    <p class="subtitle">Arifuzzaman Shaon</p>
 
-    <div class="btn-container">
+    <p class="subtitle">
+      Arifuzzaman Shaon
+    </p>
+
+    <nav class="btn-container" aria-label="Main navigation">
       <a href="index.html" class="btn">Back to Home</a>
       <a href="education.html" class="btn">Education</a>
       <a href="contact.html" class="btn">Contact</a>
-    </div>
+    </nav>
   </header>
 
+
+  <!-- ===== Main Content ===== -->
   <main>
-    <section>
-      <h2>Experience Details</h2>
+    <section aria-labelledby="experience-title">
+
+      <h2 id="experience-title">
+        Experience Details
+      </h2>
 
       <div class="table-frame">
-        <table aria-label="Work experience table">
+
+        <table aria-label="Arifuzzaman Shaon's work experience">
+
           <colgroup>
-            <col class="position" />
-            <col class="org" />
-            <col class="duration" />
-            <col class="location" />
+            <col class="position">
+            <col class="org">
+            <col class="duration">
+            <col class="location">
           </colgroup>
 
           <thead>
             <tr>
-              <th>Position</th>
-              <th>Organization</th>
-              <th>Duration</th>
-              <th>Location</th>
+              <th scope="col">Position</th>
+              <th scope="col">Organization</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Location</th>
             </tr>
           </thead>
 
           <tbody>
+
+            <!-- Current Job -->
             <tr>
-              <td>Welfare Officer</td>
-              <td>AMANN Bangladesh Ltd.</td>
-              <td class="center">1st July,2026 to Till Now </td>
-              <td>Plot # R.S. 2497-98, Tapirbari, Tengra, Mawna, Sreepur, Gazipur – 1740</td>
+              <td>
+                Welfare Officer
+              </td>
+
+              <td>
+                AMANN Bangladesh Ltd.
+              </td>
+
+              <td class="center">
+                1st July, 2026<br>
+                to Till Now
+              </td>
+
+              <td>
+                Plot # R.S. 2497-98, Tapirbari,
+                Tengra, Mawna, Sreepur,
+                Gazipur – 1740
+              </td>
             </tr>
 
+            <!-- Previous Job -->
             <tr>
-              <td>Contractual Employee Supervisor</td>
-              <td>Abid Enterprise Ltd.</td>
-              <td class="center">1st December,2016 to 30th June,2026 </td>
-              <td>H#432, T&amp;T Rd, Telipara, Gazipur City Corporation, Gazipur – 1702</td>
+              <td>
+                Contractual Employee Supervisor
+              </td>
+
+              <td>
+                Abid Enterprise Ltd.
+              </td>
+
+              <td class="center">
+                1st December, 2016<br>
+                to 30th June, 2026
+              </td>
+
+              <td>
+                H#432, T&amp;T Rd, Telipara,
+                Gazipur City Corporation,
+                Gazipur – 1702
+              </td>
             </tr>
+
           </tbody>
+
         </table>
       </div>
+
     </section>
   </main>
 
-  <footer>© 2026 Arifuzzaman Shaon | All Rights Reserved</footer>
+
+  <!-- ===== Footer ===== -->
+  <footer>
+    © 2026 Arifuzzaman Shaon | All Rights Reserved
+  </footer>
+
 </body>
 </html>
+```
