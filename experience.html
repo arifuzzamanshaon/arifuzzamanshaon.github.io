@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,18 +13,19 @@
     :root {
       --primary: #00b4d8;
       --primary-dark: #0077b6;
-
       --text: #ffffff;
-      --muted: rgba(255, 255, 255, 0.82);
+      --muted: rgba(255, 255, 255, 0.80);
 
-      --frame: rgba(255, 255, 255, 0.24);
-      --grid: rgba(255, 255, 255, 0.17);
-      --line: rgba(255, 255, 255, 0.19);
-
-      --shadow: rgba(0, 0, 0, 0.25);
+      --line: rgba(255, 255, 255, 0.18);
+      --cell-line: rgba(255, 255, 255, 0.20);
+      --row-alt: rgba(255, 255, 255, 0.04);
+      --head-bg: rgba(255, 255, 255, 0.09);
     }
 
-    /* ===== Reset ===== */
+    /* =========================================
+       RESET
+    ========================================= */
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -37,8 +38,6 @@
 
     body {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
 
       font-family:
         "Segoe UI",
@@ -49,68 +48,58 @@
         sans-serif;
 
       color: var(--text);
+
       background: linear-gradient(
-        135deg,
+        to right,
         #0f2027,
         #203a43,
         #2c5364
       );
 
+      display: flex;
+      flex-direction: column;
+
       text-align: center;
     }
 
-    /* ===== Common Width ===== */
-    header,
-    main,
-    footer {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding-left: 18px;
-      padding-right: 18px;
+    /* =========================================
+       LEFT SIDE NAVIGATION
+    ========================================= */
+
+    .side-nav {
+      position: fixed;
+
+      top: 25px;
+      left: 20px;
+
+      display: flex;
+      flex-direction: column;
+
+      gap: 10px;
+
+      z-index: 1000;
     }
 
-    /* ===== Header ===== */
-    header {
-      padding-top: 40px;
-      padding-bottom: 14px;
-    }
+    .side-nav a {
+      display: block;
 
-    h1 {
-      margin-top: 8px;
-      font-size: clamp(24px, 4vw, 30px);
-      font-weight: 800;
-      letter-spacing: 0.3px;
-    }
+      min-width: 115px;
 
-    .subtitle {
-      margin-top: 7px;
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
+      padding: 10px 16px;
 
-    /* ===== Navigation Buttons ===== */
-    .btn-container {
-      margin: 18px 0 6px;
-    }
+      border-radius: 25px;
 
-    .btn {
-      display: inline-block;
-      margin: 7px 5px;
-      padding: 11px 21px;
-
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-
-      color: #ffffff;
       background: var(--primary);
 
-      box-shadow: 0 8px 18px var(--shadow);
+      color: #ffffff;
+
+      text-decoration: none;
+
+      font-size: 13px;
+      font-weight: 700;
+
+      box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.25);
 
       transition:
         background 0.2s ease,
@@ -118,63 +107,197 @@
         box-shadow 0.2s ease;
     }
 
-    .btn:hover {
+    .side-nav a:hover {
       background: var(--primary-dark);
-      transform: translateY(-2px);
-      box-shadow: 0 11px 24px rgba(0, 0, 0, 0.32);
+
+      transform: translateX(4px);
+
+      box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.32);
     }
 
-    .btn:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 3px;
+    .side-nav a.active {
+      background: var(--primary-dark);
     }
 
-    /* ===== Main ===== */
+    /* =========================================
+       HEADER
+    ========================================= */
+
+    header {
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 40px 18px 18px;
+    }
+
+    /* =========================================
+       PROFILE PHOTO
+    ========================================= */
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+
+      border-radius: 50%;
+
+      object-fit: cover;
+
+      border: 3px solid var(--primary);
+
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================
+       NAME
+    ========================================= */
+
+    h1 {
+      margin-top: 14px;
+
+      font-size: 28px;
+
+      letter-spacing: 0.3px;
+    }
+
+    /* =========================================
+       DESIGNATION
+    ========================================= */
+
+    .subtitle {
+      margin-top: 6px;
+
+      font-size: 14.5px;
+
+      line-height: 1.5;
+
+      color: var(--muted);
+    }
+
+    /* =========================================
+       SOCIAL MEDIA
+    ========================================= */
+
+    .social-icons {
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      gap: 14px;
+
+      margin: 22px 0 12px;
+
+      flex-wrap: wrap;
+    }
+
+    .social-icons a {
+      width: 44px;
+      height: 44px;
+
+      border-radius: 50%;
+
+      background: #ffffff;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-3px);
+
+      background: var(--primary);
+
+      box-shadow:
+        0 7px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .social-icons img {
+      width: 22px;
+      height: 22px;
+
+      filter: none;
+    }
+
+    .social-icons a:hover img {
+      filter: invert(1);
+    }
+
+    /* =========================================
+       MAIN CONTENT
+    ========================================= */
+
     main {
       flex: 1;
-      padding-top: 18px;
-      padding-bottom: 28px;
+
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
+      padding: 18px 18px 28px;
+
       text-align: left;
     }
 
     section {
       width: 100%;
       max-width: 900px;
+
       margin: 0 auto;
     }
 
     h2 {
+      color: var(--primary);
+
+      font-size: 22px;
+
       margin-bottom: 13px;
+
       padding-bottom: 9px;
 
-      color: var(--primary);
-      font-size: 22px;
-      font-weight: 800;
-
-      border-bottom: 1px solid var(--line);
+      border-bottom:
+        1px solid var(--line);
     }
 
-    /* ===== Table Frame ===== */
+    /* =========================================
+       EXPERIENCE TABLE
+    ========================================= */
+
     .table-frame {
       width: 100%;
+
       overflow: hidden;
 
-      border: 1px solid var(--frame);
+      border: 1px solid var(--line);
+
       border-radius: 12px;
 
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(0, 0, 0, 0.08);
     }
 
-    /* ===== Table ===== */
     table {
       width: 100%;
+
       border-collapse: collapse;
+
       table-layout: fixed;
 
       background: transparent;
     }
 
     /* Total = 100% */
+
     col.position {
       width: 18%;
     }
@@ -193,27 +316,34 @@
 
     th,
     td {
+      border: 1px solid var(--cell-line);
+
       padding: 12px 10px;
 
-      border: 1px solid var(--grid);
-
-      background: transparent;
-
       font-size: clamp(12px, 1.4vw, 14px);
+
       line-height: 1.4;
 
       vertical-align: top;
+
       text-align: left;
 
       white-space: normal;
+
       overflow-wrap: anywhere;
+
       word-break: break-word;
+
       hyphens: auto;
     }
 
     th {
+      background: var(--head-bg);
+
       color: var(--primary);
+
       font-weight: 800;
+
       text-align: center;
     }
 
@@ -221,82 +351,115 @@
       text-align: center;
     }
 
-    /* ===== Table Outer Border Cleanup ===== */
-    th:first-child,
-    td:first-child {
-      border-left: none;
+    tbody tr:nth-child(even) td {
+      background: var(--row-alt);
     }
 
-    th:last-child,
-    td:last-child {
-      border-right: none;
-    }
-
-    thead tr:first-child th {
-      border-top: none;
-    }
-
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    /* ===== Hover Effect ===== */
     tbody tr {
       transition: background 0.2s ease;
     }
 
-    tbody tr:hover {
-      background: rgba(255, 255, 255, 0.04);
+    tbody tr:hover td {
+      background: rgba(255, 255, 255, 0.07);
     }
 
-    /* ===== Footer ===== */
+    /* =========================================
+       FOOTER
+    ========================================= */
+
     footer {
+      width: 100%;
+      max-width: 980px;
+
+      margin: 0 auto;
+
       padding: 16px 18px 22px;
 
       font-size: 13px;
+
       line-height: 1.5;
 
-      color: rgba(255, 255, 255, 0.65);
+      color:
+        rgba(255, 255, 255, 0.65);
+
       text-align: center;
     }
 
-    /* ===== Mobile ===== */
-    @media (max-width: 700px) {
-      header {
-        padding-top: 30px;
+    /* =========================================
+       TABLET
+    ========================================= */
+
+    @media (max-width: 800px) {
+
+      .side-nav {
+        top: 18px;
+        left: 12px;
       }
 
-      main {
-        padding-top: 12px;
-      }
+      .side-nav a {
+        min-width: 100px;
 
-      h2 {
-        font-size: 20px;
-      }
+        padding: 9px 13px;
 
-      .btn {
-        padding: 10px 16px;
-        font-size: 13px;
-        margin: 5px 3px;
-      }
-
-      th,
-      td {
-        padding: 10px 7px;
         font-size: 12px;
+      }
+
+      header {
+        padding-top: 35px;
       }
     }
 
-    @media (max-width: 480px) {
-      header,
-      main,
-      footer {
-        padding-left: 12px;
-        padding-right: 12px;
+    /* =========================================
+       MOBILE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+      /*
+        On small screens the navigation becomes
+        horizontal so it doesn't cover the profile.
+      */
+
+      .side-nav {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        width: 100%;
+
+        display: flex;
+
+        flex-direction: row;
+
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        gap: 6px;
+
+        padding: 12px 10px 0;
+      }
+
+      .side-nav a {
+        min-width: auto;
+
+        padding: 8px 12px;
+
+        font-size: 11px;
+      }
+
+      .side-nav a:hover {
+        transform: translateY(-2px);
       }
 
       header {
-        padding-top: 25px;
+        padding-top: 22px;
+      }
+
+      .profile-img {
+        width: 125px;
+        height: 125px;
       }
 
       h1 {
@@ -307,24 +470,69 @@
         font-size: 13px;
       }
 
-      .btn-container {
-        margin-top: 14px;
+      .social-icons {
+        gap: 10px;
+
+        margin-top: 18px;
       }
 
-      .btn {
-        display: inline-block;
-        padding: 9px 13px;
-        font-size: 12px;
+      .social-icons a {
+        width: 40px;
+        height: 40px;
+      }
+
+      .social-icons img {
+        width: 20px;
+        height: 20px;
+      }
+
+      main {
+        padding-top: 12px;
       }
 
       h2 {
-        font-size: 18px;
+        font-size: 20px;
+      }
+
+      th,
+      td {
+        padding: 10px 7px;
+
+        font-size: 12px;
+      }
+    }
+
+    /* =========================================
+       SMALL MOBILE
+    ========================================= */
+
+    @media (max-width: 400px) {
+
+      .side-nav a {
+        padding: 7px 10px;
+
+        font-size: 10px;
+      }
+
+      .profile-img {
+        width: 115px;
+        height: 115px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .subtitle {
+        font-size: 12px;
       }
 
       th,
       td {
         padding: 9px 6px;
+
         font-size: 11px;
+
         line-height: 1.35;
       }
 
@@ -332,59 +540,204 @@
         font-size: 12px;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-  <!-- ===== Header ===== -->
+  <!-- =========================================
+       LEFT SIDE NAVIGATION
+  ========================================= -->
+
+  <nav class="side-nav" aria-label="Main Navigation">
+
+    <a href="index.html">
+      🏠 Home
+    </a>
+
+    <a href="education.html">
+      🎓 Education
+    </a>
+
+    <a href="experience.html" class="active">
+      💼 Experience
+    </a>
+
+    <a href="contact.html">
+      📧 Contact
+    </a>
+
+  </nav>
+
+
+  <!-- =========================================
+       PROFILE HEADER
+  ========================================= -->
+
   <header>
-    <h1>Work Experience</h1>
+
+    <img
+      src="profile.png"
+      alt="Portrait of Arifuzzaman Shaon"
+      class="profile-img"
+    >
+
+    <h1>
+      Arifuzzaman Shaon
+    </h1>
 
     <p class="subtitle">
-      Arifuzzaman Shaon
+      Welfare Officer | PGD-HRM | MBA-HRM
+      <br>
+      Dighalsingha, Chowgacha, Jashore, Bangladesh
     </p>
 
-    <nav class="btn-container" aria-label="Main navigation">
-      <a href="index.html" class="btn">Back to Home</a>
-      <a href="education.html" class="btn">Education</a>
-      <a href="contact.html" class="btn">Contact</a>
-    </nav>
+
+    <!-- =====================================
+         SOCIAL MEDIA BUTTONS
+    ====================================== -->
+
+    <div class="social-icons">
+
+      <!-- Facebook -->
+      <a
+        href="https://www.facebook.com/thearifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg"
+          alt="Facebook"
+        >
+      </a>
+
+
+      <!-- Instagram -->
+      <a
+        href="https://www.instagram.com/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg"
+          alt="Instagram"
+        >
+      </a>
+
+
+      <!-- LinkedIn -->
+      <a
+        href="https://www.linkedin.com/in/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg"
+          alt="LinkedIn"
+        >
+      </a>
+
+
+      <!-- About.me -->
+      <a
+        href="https://about.me/arifuzzamanshaon"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="About.me"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg"
+          alt="About.me"
+        >
+      </a>
+
+
+      <!-- Email -->
+      <a
+        href="mailto:hr.arifuzzamanshaon@gmail.com"
+        aria-label="Email"
+      >
+        <img
+          src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg"
+          alt="Email"
+        >
+      </a>
+
+    </div>
+
   </header>
 
 
-  <!-- ===== Main Content ===== -->
+  <!-- =========================================
+       MAIN CONTENT
+  ========================================= -->
+
   <main>
+
     <section aria-labelledby="experience-title">
 
       <h2 id="experience-title">
         Experience Details
       </h2>
 
+
       <div class="table-frame">
 
-        <table aria-label="Arifuzzaman Shaon's work experience">
+        <table
+          aria-label="Arifuzzaman Shaon's work experience"
+        >
 
           <colgroup>
+
             <col class="position">
             <col class="org">
             <col class="duration">
             <col class="location">
+
           </colgroup>
 
+
+          <!-- TABLE HEADER -->
+
           <thead>
+
             <tr>
-              <th scope="col">Position</th>
-              <th scope="col">Organization</th>
-              <th scope="col">Duration</th>
-              <th scope="col">Location</th>
+
+              <th scope="col">
+                Position
+              </th>
+
+              <th scope="col">
+                Organization
+              </th>
+
+              <th scope="col">
+                Duration
+              </th>
+
+              <th scope="col">
+                Location
+              </th>
+
             </tr>
+
           </thead>
+
+
+          <!-- TABLE CONTENT -->
 
           <tbody>
 
-            <!-- Current Job -->
+            <!-- =================================
+                 CURRENT JOB
+            ================================== -->
+
             <tr>
+
               <td>
                 Welfare Officer
               </td>
@@ -394,19 +747,26 @@
               </td>
 
               <td class="center">
-                1st July, 2026<br>
+                1st July, 2026
+                <br>
                 to Till Now
               </td>
 
               <td>
-                Plot # R.S. 2497-98, Tapirbari,
-                Tengra, Mawna, Sreepur,
-                Gazipur – 1740
+                Plot # R.S. 2497-98,
+                Tapirbari, Tengra, Mawna,
+                Sreepur, Gazipur – 1740
               </td>
+
             </tr>
 
-            <!-- Previous Job -->
+
+            <!-- =================================
+                 PREVIOUS JOB
+            ================================== -->
+
             <tr>
+
               <td>
                 Contractual Employee Supervisor
               </td>
@@ -416,7 +776,8 @@
               </td>
 
               <td class="center">
-                1st December, 2016<br>
+                1st December, 2016
+                <br>
                 to 30th June, 2026
               </td>
 
@@ -425,18 +786,24 @@
                 Gazipur City Corporation,
                 Gazipur – 1702
               </td>
+
             </tr>
 
           </tbody>
 
         </table>
+
       </div>
 
     </section>
+
   </main>
 
 
-  <!-- ===== Footer ===== -->
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+
   <footer>
     © 2026 Arifuzzaman Shaon | All Rights Reserved
   </footer>
