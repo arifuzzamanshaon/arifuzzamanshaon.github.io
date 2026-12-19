@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -6,7 +6,7 @@
   <title>Arifuzzaman Shaon — Welfare Officer &amp; HR Professional</title>
   <meta name="description" content="Portfolio of Arifuzzaman Shaon — Welfare Officer at AMANN Bangladesh Ltd., PGD-HRM, MBA-HRM. Committed to employee welfare and organisational growth.">
   <meta name="author" content="Arifuzzaman Shaon">
-  <meta name="theme-color" content="#12201a">
+  <meta name="theme-color" content="#f4f0e7" id="themeColorMeta">
   <meta property="og:title" content="Arifuzzaman Shaon — Welfare Officer &amp; HR Professional">
   <meta property="og:description" content="A people-first HR professional committed to employee welfare and organisational growth.">
   <meta property="og:type" content="website">
@@ -14,7 +14,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "grey" || saved === "dark" || saved === "light" ? saved : "light";
+        d.setAttribute("data-theme", theme);
+        var colors = { light: "#f4f0e7", grey: "#262a2c", dark: "#0c1311" };
+        var meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", colors[theme]);
+      } catch (e) {
+        d.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
 
   <style>
     /* =========================================================
@@ -2425,6 +2440,1378 @@
     }
 
     /* =========================================================
+       UNIFIED BACKGROUND & 3-MODE THEME SYSTEM (LIGHT / GREY / DARK)
+    ========================================================= */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f4f0e7;
+      --bg-glow-1: rgba(217, 190, 153, 0.34);
+      --bg-glow-2: rgba(169, 124, 76, 0.14);
+      --header-scrolled: rgba(244, 240, 231, 0.82);
+      --menu-bg: #f4f0e7;
+      --surface: rgba(255, 255, 255, 0.56);
+      --surface-strong: rgba(255, 253, 249, 0.92);
+      --surface-hover: rgba(255, 255, 255, 0.82);
+      --ink: #12201a;
+      --ink-soft: #1f332a;
+      --muted: #54615a;
+      --accent: #a97c4c;
+      --accent-text: #855c32;
+      --accent-soft: rgba(169, 124, 76, 0.13);
+      --accent-border: rgba(169, 124, 76, 0.38);
+      --line: rgba(18, 32, 26, 0.12);
+      --line-strong: rgba(18, 32, 26, 0.22);
+      --btn-solid-bg: #12201a;
+      --btn-solid-fg: #f4f0e7;
+      --btn-solid-hover: #21372d;
+      --switcher-bg: rgba(18, 32, 26, 0.06);
+      --switcher-thumb: #ffffff;
+      --switcher-shadow: 0 2px 10px -2px rgba(18, 32, 26, 0.18);
+      --portrait-bg: radial-gradient(120% 90% at 50% 15%, #2a4436 0%, #14241d 48%, #0b1511 100%);
+      --dock-bg: rgba(18, 32, 26, 0.94);
+      --dock-border: rgba(244, 240, 231, 0.14);
+      --dock-fg: rgba(244, 240, 231, 0.68);
+      --dock-active-bg: rgba(217, 190, 153, 0.2);
+      --dock-active-fg: #e6cca8;
+      --watermark: rgba(18, 32, 26, 0.045);
+      --spotlight: rgba(169, 124, 76, 0.14);
+      --shadow-card: 0 24px 48px -28px rgba(18, 32, 26, 0.22);
+      --shadow-hover: 0 32px 60px -26px rgba(18, 32, 26, 0.28);
+      --grain-opacity: 0.036;
+      --spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+      --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="grey"] {
+      color-scheme: dark;
+      --bg: #262a2c;
+      --bg-glow-1: rgba(212, 180, 140, 0.13);
+      --bg-glow-2: rgba(120, 138, 148, 0.16);
+      --header-scrolled: rgba(38, 42, 44, 0.84);
+      --menu-bg: #232729;
+      --surface: rgba(255, 255, 255, 0.055);
+      --surface-strong: rgba(52, 57, 60, 0.9);
+      --surface-hover: rgba(255, 255, 255, 0.095);
+      --ink: #f1f3f4;
+      --ink-soft: #e0e4e6;
+      --muted: #aeb6ba;
+      --accent: #d4b48c;
+      --accent-text: #e2c7a4;
+      --accent-soft: rgba(212, 180, 140, 0.15);
+      --accent-border: rgba(212, 180, 140, 0.42);
+      --line: rgba(241, 243, 244, 0.12);
+      --line-strong: rgba(241, 243, 244, 0.22);
+      --btn-solid-bg: #e2c7a4;
+      --btn-solid-fg: #1b1e20;
+      --btn-solid-hover: #edd6b8;
+      --switcher-bg: rgba(255, 255, 255, 0.08);
+      --switcher-thumb: rgba(255, 255, 255, 0.18);
+      --switcher-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+      --portrait-bg: radial-gradient(120% 90% at 50% 15%, #3d4448 0%, #24282a 52%, #181b1c 100%);
+      --dock-bg: rgba(27, 30, 32, 0.94);
+      --dock-border: rgba(241, 243, 244, 0.14);
+      --dock-fg: rgba(241, 243, 244, 0.66);
+      --dock-active-bg: rgba(212, 180, 140, 0.2);
+      --dock-active-fg: #e6cba7;
+      --watermark: rgba(241, 243, 244, 0.038);
+      --spotlight: rgba(212, 180, 140, 0.16);
+      --shadow-card: 0 24px 48px -26px rgba(0, 0, 0, 0.48);
+      --shadow-hover: 0 32px 60px -24px rgba(0, 0, 0, 0.62);
+      --grain-opacity: 0.032;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0c1311;
+      --bg-glow-1: rgba(217, 190, 153, 0.12);
+      --bg-glow-2: rgba(34, 72, 56, 0.28);
+      --header-scrolled: rgba(12, 19, 17, 0.84);
+      --menu-bg: #0c1311;
+      --surface: rgba(244, 240, 231, 0.042);
+      --surface-strong: rgba(20, 31, 27, 0.92);
+      --surface-hover: rgba(244, 240, 231, 0.075);
+      --ink: #f4f0e7;
+      --ink-soft: #e6e0d3;
+      --muted: #98a69e;
+      --accent: #d9be99;
+      --accent-text: #e6cca8;
+      --accent-soft: rgba(217, 190, 153, 0.13);
+      --accent-border: rgba(217, 190, 153, 0.38);
+      --line: rgba(244, 240, 231, 0.11);
+      --line-strong: rgba(244, 240, 231, 0.2);
+      --btn-solid-bg: #dfc29c;
+      --btn-solid-fg: #0c1311;
+      --btn-solid-hover: #ebd3b2;
+      --switcher-bg: rgba(244, 240, 231, 0.07);
+      --switcher-thumb: rgba(244, 240, 231, 0.16);
+      --switcher-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.55);
+      --portrait-bg: radial-gradient(120% 90% at 50% 15%, #233b30 0%, #111e18 52%, #080e0c 100%);
+      --dock-bg: rgba(14, 23, 20, 0.95);
+      --dock-border: rgba(244, 240, 231, 0.12);
+      --dock-fg: rgba(244, 240, 231, 0.65);
+      --dock-active-bg: rgba(217, 190, 153, 0.18);
+      --dock-active-fg: #e6cca8;
+      --watermark: rgba(244, 240, 231, 0.032);
+      --spotlight: rgba(217, 190, 153, 0.14);
+      --shadow-card: 0 26px 52px -28px rgba(0, 0, 0, 0.68);
+      --shadow-hover: 0 36px 64px -24px rgba(0, 0, 0, 0.8);
+      --grain-opacity: 0.038;
+    }
+
+    /* Smooth animated theme cross-fade (only active during switch) */
+    .theme-anim,
+    .theme-anim body,
+    .theme-anim body::before,
+    .theme-anim .site-header,
+    .theme-anim .mobile-menu,
+    .theme-anim .btn,
+    .theme-anim .role-card,
+    .theme-anim .orbit-badge,
+    .theme-anim .exp-card,
+    .theme-anim .email-block,
+    .theme-anim .social-card,
+    .theme-anim .social-pill,
+    .theme-anim .theme-switcher,
+    .theme-anim .mobile-dock {
+      transition:
+        background-color 0.45s var(--smooth),
+        border-color 0.45s var(--smooth),
+        color 0.45s var(--smooth),
+        box-shadow 0.45s var(--smooth) !important;
+    }
+
+    /* Unified continuous canvas across the entire page */
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(42% 38% at 82% 18%, var(--bg-glow-1), transparent 68%),
+        radial-gradient(44% 40% at 14% 78%, var(--bg-glow-2), transparent 70%);
+      animation: ambientDrift 22s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    body::after {
+      opacity: var(--grain-opacity);
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-2.5%, 2%, 0) scale(1.04); }
+      100% { transform: translate3d(2%, -2%, 0) scale(1.02); }
+    }
+
+    main,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Make EVERY section share the exact same background seamlessly */
+    .hero,
+    .about,
+    .education,
+    .experience,
+    .contact,
+    .site-footer {
+      background: transparent !important;
+      color: var(--ink);
+    }
+
+    .education {
+      border-block: 1px solid var(--line);
+    }
+
+    .experience {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    /* Rebind core colors to theme tokens */
+    ::selection {
+      background: var(--accent);
+      color: var(--btn-solid-fg);
+    }
+
+    :focus-visible,
+    #experience :focus-visible,
+    .site-footer :focus-visible {
+      outline-color: var(--accent-text);
+    }
+
+    .scroll-progress span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-text));
+    }
+
+    .eyebrow {
+      color: var(--accent-text);
+    }
+
+    .display {
+      color: var(--ink);
+    }
+
+    .display em {
+      color: var(--accent-text);
+    }
+
+    .btn-solid {
+      position: relative;
+      overflow: hidden;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-solid::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.7s var(--smooth);
+    }
+
+    .btn-solid:hover::before {
+      transform: translateX(120%);
+    }
+
+    .btn-solid:hover {
+      background: var(--btn-solid-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-outline {
+      border-color: var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--btn-solid-bg);
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 13px 20px;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+    }
+
+    .link-arrow {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+
+    .link-arrow:hover {
+      color: var(--accent-text);
+      border-color: var(--accent-text);
+    }
+
+    /* Header & Brand */
+    .site-header.is-scrolled {
+      border-color: var(--line);
+      background: var(--header-scrolled);
+      box-shadow: 0 14px 36px -28px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-mark {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      transition: transform 0.45s var(--spring), background 0.35s var(--ease);
+    }
+
+    .brand:hover .brand-mark {
+      transform: rotate(-8deg) scale(1.06);
+    }
+
+    .nav-link {
+      color: var(--ink);
+    }
+
+    .nav-link::after {
+      background: var(--accent-text);
+      transform-origin: 50% 50%;
+    }
+
+    .menu-toggle {
+      border-color: var(--line-strong);
+      background: var(--surface);
+    }
+
+    .menu-toggle .lines span {
+      background: var(--ink);
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--btn-solid-bg);
+      background: var(--btn-solid-bg);
+    }
+
+    .menu-toggle:hover .lines span {
+      background: var(--btn-solid-fg);
+    }
+
+    .mobile-menu {
+      background:
+        radial-gradient(90% 55% at 100% 0%, var(--bg-glow-1), transparent 62%),
+        var(--menu-bg);
+    }
+
+    .mobile-link .num {
+      color: var(--accent-text);
+    }
+
+    .mobile-link:hover {
+      color: var(--accent-text);
+    }
+
+    /* =========================================================
+       3-MODE THEME SWITCHER (LIGHT / GREY / DARK)
+    ========================================================= */
+    .theme-switcher {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--switcher-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .theme-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      border-radius: 999px;
+      background: var(--switcher-thumb);
+      box-shadow: var(--switcher-shadow);
+      transform: translateX(0%);
+      transition: transform 0.42s var(--spring), background 0.35s var(--ease);
+      pointer-events: none;
+    }
+
+    .theme-switcher[data-active-index="0"] .theme-thumb {
+      transform: translateX(0%);
+    }
+
+    .theme-switcher[data-active-index="1"] .theme-thumb {
+      transform: translateX(100%);
+    }
+
+    .theme-switcher[data-active-index="2"] .theme-thumb {
+      transform: translateX(200%);
+    }
+
+    .theme-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 0.3s var(--ease), transform 0.25s var(--spring);
+    }
+
+    .theme-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+      transition: transform 0.45s var(--spring);
+    }
+
+    .theme-btn:hover {
+      color: var(--ink);
+    }
+
+    .theme-btn[aria-pressed="true"] {
+      color: var(--ink);
+    }
+
+    .theme-btn[aria-pressed="true"] svg {
+      color: var(--accent-text);
+      transform: scale(1.1) rotate(-8deg);
+    }
+
+    .mobile-theme-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .mobile-foot-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .theme-switcher--mobile {
+      min-width: 214px;
+    }
+
+    .theme-switcher--mobile .theme-btn {
+      height: 36px;
+      padding: 0 10px;
+      font-size: 10px;
+    }
+
+    /* Portrait, Role Card & Orbit Badge in all 3 modes */
+    .hero::before {
+      border-color: var(--accent-border);
+      opacity: 0.45;
+      will-change: transform;
+    }
+
+    .portrait-ring {
+      border-color: var(--accent-border);
+      transition: transform 0.6s var(--smooth), border-color 0.4s var(--ease);
+    }
+
+    .hero-portrait:hover .portrait-ring {
+      transform: translate(6px, -6px);
+    }
+
+    .portrait-frame {
+      background: var(--portrait-bg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .role-card {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: var(--surface-strong);
+      color: var(--ink);
+      box-shadow: var(--shadow-card);
+      animation: floatCard 6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .role-card small {
+      color: var(--accent-text);
+    }
+
+    .orbit-badge {
+      border-color: var(--accent-border);
+      background: var(--surface-strong);
+      box-shadow: var(--shadow-card);
+      will-change: transform;
+    }
+
+    .orbit-badge .orbit-text text {
+      fill: var(--accent-text);
+    }
+
+    .orbit-center {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+    }
+
+    .skip-link {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+    }
+
+    .hero-title em,
+    .contact-location svg,
+    .email-link:hover {
+      color: var(--accent-text);
+    }
+
+    .email-link:hover {
+      border-color: var(--accent-text);
+    }
+
+    .vision {
+      border-left-color: var(--accent);
+    }
+
+    .hero-meta svg {
+      color: var(--accent-text);
+    }
+
+    .fact dt span {
+      color: var(--accent-text);
+    }
+
+    .monogram {
+      color: #f4f0e7;
+    }
+
+    .monogram-name em,
+    .monogram-label {
+      color: #d9be99;
+    }
+
+    .pillar-no,
+    .edu-year,
+    .edu-chip,
+    .exp-org {
+      color: var(--accent-text);
+    }
+
+    .edu-chip {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+
+    .edu-subject::before,
+    .about-mark span,
+    .about-mark span::after {
+      background: var(--accent);
+    }
+
+    .edu-row::before {
+      background: var(--accent);
+    }
+
+    .edu-row:hover .edu-degree {
+      color: var(--accent-text);
+    }
+
+    .edu-row {
+      padding-inline: 14px;
+      border-radius: 10px;
+      transition: background 0.35s var(--ease), padding-left 0.35s var(--smooth);
+    }
+
+    .edu-row:hover {
+      background: var(--surface);
+      padding-left: 22px;
+    }
+
+    /* Experience section adapted seamlessly to unified background */
+    .exp-watermark {
+      color: var(--watermark);
+      will-change: transform;
+    }
+
+    .exp-intro p {
+      color: var(--muted);
+    }
+
+    .exp-card {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition:
+        transform 0.48s var(--smooth),
+        border-color 0.38s var(--ease),
+        background 0.38s var(--ease),
+        box-shadow 0.48s var(--smooth);
+    }
+
+    .exp-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .exp-card--current {
+      border-color: var(--accent-border);
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 60%);
+    }
+
+    .exp-status {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .exp-status--muted {
+      border-color: var(--line-strong);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .pulse-dot {
+      background: var(--accent-text);
+    }
+
+    .pulse-dot::after {
+      border-color: var(--accent);
+    }
+
+    .exp-no {
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    .exp-role {
+      color: var(--ink);
+    }
+
+    .exp-details {
+      border-top-color: var(--line);
+    }
+
+    .exp-detail dt {
+      color: var(--muted);
+    }
+
+    .exp-detail dd {
+      color: var(--ink-soft);
+    }
+
+    /* Footer on unified background */
+    .footer-top {
+      border-bottom-color: var(--line);
+    }
+
+    .footer-brand {
+      color: var(--ink);
+    }
+
+    .footer-brand span {
+      color: var(--accent-text);
+    }
+
+    .footer-nav a {
+      color: var(--muted);
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-text);
+    }
+
+    .footer-bottom p {
+      color: var(--muted);
+    }
+
+    .back-top {
+      color: var(--accent-text);
+    }
+
+    .back-top:hover {
+      color: var(--ink);
+    }
+
+    /* Mobile Dock adapted to themes */
+    .mobile-dock {
+      border-color: var(--dock-border);
+      background: var(--dock-bg);
+    }
+
+    .dock-link {
+      color: var(--dock-fg);
+      transition:
+        background 0.35s var(--ease),
+        color 0.3s var(--ease),
+        transform 0.3s var(--spring);
+    }
+
+    .dock-link.active {
+      background: var(--dock-active-bg);
+      color: var(--dock-active-fg);
+    }
+
+    .dock-link.active svg {
+      transform: translateY(-2px) scale(1.1);
+    }
+
+    .dock-link svg {
+      transition: transform 0.35s var(--spring);
+    }
+
+    /* =========================================================
+       MODERN ANIMATIONS & SPOTLIGHT INTERACTIONS
+    ========================================================= */
+    .js .hero-enter {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroEnter 0.85s var(--smooth) forwards;
+      animation-delay: var(--enter-delay, 0s);
+    }
+
+    .js .hero-enter--scale {
+      transform: translateY(26px) scale(0.95);
+    }
+
+    @keyframes heroEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Enhanced blur-to-crisp scroll reveals */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      filter: blur(4px);
+      transition:
+        opacity 0.8s var(--smooth),
+        transform 0.85s var(--smooth),
+        filter 0.75s var(--smooth);
+      transition-delay: var(--reveal-delay, 0s);
+    }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    /* Cursor-tracking radial spotlight sheen */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        var(--spotlight),
+        transparent 62%
+      );
+      transition: opacity 0.4s var(--ease);
+    }
+
+    .spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Animated timeline line draw on Education */
+    .edu-list {
+      position: relative;
+    }
+
+    .edu-list::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), transparent);
+      opacity: 0.45;
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      transition: transform 1.2s var(--smooth) 0.15s;
+    }
+
+    .edu-list.is-visible::before {
+      transform: scaleY(1);
+    }
+
+    /* =========================================================
+       MODERN SOCIAL PILLS (HERO, MOBILE MENU & FOOTER)
+    ========================================================= */
+    .hero-social {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 16px;
+      margin-top: clamp(24px, 3vw, 32px);
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .hero-social-label {
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .social-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-pill {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line-strong);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition:
+        transform 0.35s var(--spring),
+        background 0.3s var(--ease),
+        border-color 0.3s var(--ease),
+        color 0.3s var(--ease),
+        box-shadow 0.35s var(--ease);
+    }
+
+    .social-pill svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.35s var(--spring);
+    }
+
+    .social-pill:hover {
+      transform: translateY(-4px);
+      color: #ffffff;
+    }
+
+    .social-pill:hover svg {
+      transform: scale(1.1);
+    }
+
+    .social-pill[data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 9px);
+      left: 50%;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.94);
+      transition: opacity 0.25s var(--ease), transform 0.3s var(--spring);
+    }
+
+    .social-pill[data-tooltip]:hover::after,
+    .social-pill[data-tooltip]:focus-visible::after {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Brand signature hover accents */
+    [data-brand="linkedin"]:hover {
+      border-color: #0a66c2;
+    }
+    .social-pill[data-brand="linkedin"]:hover {
+      background: #0a66c2;
+      box-shadow: 0 12px 24px -8px rgba(10, 102, 194, 0.55);
+    }
+
+    [data-brand="facebook"]:hover {
+      border-color: #1877f2;
+    }
+    .social-pill[data-brand="facebook"]:hover {
+      background: #1877f2;
+      box-shadow: 0 12px 24px -8px rgba(24, 119, 242, 0.55);
+    }
+
+    [data-brand="instagram"]:hover {
+      border-color: #e1306c;
+    }
+    .social-pill[data-brand="instagram"]:hover {
+      background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+      box-shadow: 0 12px 24px -8px rgba(221, 42, 123, 0.55);
+    }
+
+    [data-brand="aboutme"]:hover {
+      border-color: #00a98f;
+    }
+    .social-pill[data-brand="aboutme"]:hover {
+      background: #00a98f;
+      box-shadow: 0 12px 24px -8px rgba(0, 169, 143, 0.55);
+    }
+
+    .social-pill[data-brand="email"]:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      box-shadow: 0 12px 24px -8px rgba(169, 124, 76, 0.5);
+    }
+
+    .social-pills--mobile {
+      margin: 0 0 18px;
+    }
+
+    .social-pills--footer .social-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .social-pills--footer .social-pill svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =========================================================
+       CONTACT: DIRECT CONNECT CARD + 2×2 SOCIAL BENTO GRID
+    ========================================================= */
+    .email-block {
+      padding: clamp(22px, 3vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .email-block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .email-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-text);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .email-badge svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .email-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      border-bottom-color: var(--accent-border);
+      font-size: clamp(1.25rem, 2.7vw, 2.1rem);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-btn,
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 11px 17px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        transform 0.3s var(--spring),
+        background 0.3s var(--ease),
+        border-color 0.3s var(--ease),
+        color 0.3s var(--ease);
+    }
+
+    .copy-btn svg,
+    .share-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+
+    .copy-btn:hover,
+    .share-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--ink);
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+    }
+
+    .copy-btn .icon-check {
+      display: none;
+    }
+
+    .copy-btn.is-copied {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .copy-btn.is-copied .icon-copy {
+      display: none;
+    }
+
+    .copy-btn.is-copied .icon-check {
+      display: block;
+      animation: checkPop 0.35s var(--spring);
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(0.4) rotate(-20deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0;
+    }
+
+    .panel-meta {
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .social-bento {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .social-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 178px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: var(--shadow-card);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition:
+        transform 0.42s var(--spring),
+        border-color 0.32s var(--ease),
+        background 0.32s var(--ease),
+        box-shadow 0.42s var(--ease);
+    }
+
+    .social-card:hover {
+      transform: translateY(-6px);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .social-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .social-card .social-icon {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      background: var(--surface-strong);
+      color: var(--ink);
+      transition:
+        transform 0.4s var(--spring),
+        background 0.3s var(--ease),
+        border-color 0.3s var(--ease),
+        color 0.3s var(--ease),
+        box-shadow 0.35s var(--ease);
+    }
+
+    .social-card .social-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .social-card:hover .social-icon {
+      transform: scale(1.08) rotate(-4deg);
+      color: #ffffff;
+    }
+
+    .social-card[data-brand="linkedin"]:hover .social-icon {
+      background: #0a66c2;
+      border-color: #0a66c2;
+      box-shadow: 0 12px 22px -8px rgba(10, 102, 194, 0.55);
+    }
+
+    .social-card[data-brand="facebook"]:hover .social-icon {
+      background: #1877f2;
+      border-color: #1877f2;
+      box-shadow: 0 12px 22px -8px rgba(24, 119, 242, 0.55);
+    }
+
+    .social-card[data-brand="instagram"]:hover .social-icon {
+      background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+      border-color: #dd2a7b;
+      box-shadow: 0 12px 22px -8px rgba(221, 42, 123, 0.55);
+    }
+
+    .social-card[data-brand="aboutme"]:hover .social-icon {
+      background: #00a98f;
+      border-color: #00a98f;
+      box-shadow: 0 12px 22px -8px rgba(0, 169, 143, 0.55);
+    }
+
+    .social-card .social-arrow {
+      margin-left: 0;
+      color: var(--muted);
+      transition: transform 0.35s var(--spring), color 0.3s var(--ease);
+    }
+
+    .social-card:hover .social-arrow {
+      color: var(--accent-text);
+      transform: translate(3px, -3px);
+    }
+
+    .social-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .social-card-body small {
+      color: var(--accent-text);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .social-card-body .social-name {
+      color: var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .social-card-body .social-desc {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .social-card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: color 0.3s var(--ease), letter-spacing 0.3s var(--ease);
+    }
+
+    .social-card:hover .social-card-cta {
+      color: var(--accent-text);
+      letter-spacing: 0.2em;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 2100;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-hover);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      transition: opacity 0.3s var(--ease), transform 0.38s var(--spring);
+    }
+
+    .toast svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Responsive tweaks for new theme switcher + bento grid */
+    @media (max-width: 1120px) {
+      .theme-btn-label {
+        display: none;
+      }
+
+      .theme-btn {
+        padding: 0 9px;
+        height: 32px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .toast {
+        right: 16px;
+        bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+
+      .contact-panel {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .theme-switcher:not(.theme-switcher--mobile) .theme-btn {
+        height: 30px;
+        padding: 0 8px;
+      }
+
+      .theme-switcher:not(.theme-switcher--mobile) .theme-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+
+      .hero-social {
+        gap: 10px 14px;
+        justify-content: flex-start;
+      }
+
+      .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .contact-actions .btn,
+      .contact-actions .copy-btn,
+      .contact-actions .share-btn {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .social-bento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .social-card {
+        min-height: 140px;
+        padding: 18px;
+      }
+
+      .social-pills--footer {
+        order: 2;
+      }
+
+      .footer-bottom .back-top {
+        order: 3;
+      }
+
+      .edu-row {
+        padding-inline: 10px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .theme-switcher:not(.theme-switcher--mobile) .theme-btn {
+        padding: 0 7px;
+      }
+
+      .brand-name strong {
+        font-size: 1.05rem;
+      }
+    }
+
+    /* =========================================================
        MOTION PREFERENCES
     ========================================================= */
     @media (prefers-reduced-motion: reduce) {
@@ -2442,11 +3829,20 @@
         scroll-behavior: auto !important;
       }
 
-      .js .reveal {
+      .js .reveal,
+      .js .hero-enter {
         opacity: 1;
         transform: none;
+        filter: none;
+        animation: none;
       }
 
+      .edu-list::before {
+        transform: scaleY(1);
+      }
+
+      body::before,
+      .role-card,
       .orbit-badge .orbit-text,
       .pulse-dot::after {
         animation: none;
@@ -2514,9 +3910,33 @@
       </nav>
 
       <div class="nav-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme" data-active-index="0">
+          <span class="theme-thumb" aria-hidden="true"></span>
+          <button class="theme-btn" type="button" data-theme-set="light" aria-label="Light mode" aria-pressed="true" title="Light mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="theme-btn-label">Light</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-set="grey" aria-label="Grey mode" aria-pressed="false" title="Grey mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="theme-btn-label">Grey</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span class="theme-btn-label">Dark</span>
+          </button>
+        </div>
+
         <a class="btn btn-outline nav-cta" href="#contact">
           Let’s talk
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M7 17 17 7M9 7h8v8"/>
           </svg>
         </a>
@@ -2540,8 +3960,54 @@
     </nav>
 
     <div class="mobile-menu-foot">
+      <div class="mobile-theme-row">
+        <span class="mobile-foot-label">Appearance</span>
+        <div class="theme-switcher theme-switcher--mobile" role="group" aria-label="Mobile color theme" data-active-index="0">
+          <span class="theme-thumb" aria-hidden="true"></span>
+          <button class="theme-btn" type="button" data-theme-set="light" aria-pressed="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span>Light</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-set="grey" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/>
+            </svg>
+            <span>Grey</span>
+          </button>
+          <button class="theme-btn" type="button" data-theme-set="dark" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+            </svg>
+            <span>Dark</span>
+          </button>
+        </div>
+      </div>
+
       <p>Say hello</p>
       <a class="mobile-email" href="mailto:hr.arifuzzamanshaon@gmail.com">hr.arifuzzamanshaon@gmail.com</a>
+
+      <div class="social-pills social-pills--mobile" aria-label="Social links">
+        <a class="social-pill" href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-brand="linkedin">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+        </a>
+        <a class="social-pill" href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-brand="facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/></svg>
+        </a>
+        <a class="social-pill" href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-brand="instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-pill" href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="About.me" data-brand="aboutme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M18.5 7.5l1.5 1.5 2.5-2.5" stroke-width="1.6"/></svg>
+        </a>
+        <a class="social-pill" href="mailto:hr.arifuzzamanshaon@gmail.com" aria-label="Email" data-brand="email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+        </a>
+      </div>
+
       <p class="mobile-location">Dighalsingha, Chowgacha, Jashore, Bangladesh</p>
     </div>
   </div>
@@ -2554,20 +4020,20 @@
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal">Welfare Officer · HR Professional</p>
+          <p class="eyebrow hero-enter" style="--enter-delay: 0.04s">Welfare Officer · HR Professional</p>
 
-          <h1 class="hero-title reveal" id="hero-title" style="--reveal-delay: 0.06s">
+          <h1 class="hero-title hero-enter" id="hero-title" style="--enter-delay: 0.12s">
             Arifuzzaman
             <em>Shaon</em>
           </h1>
 
-          <p class="hero-lead reveal" style="--reveal-delay: 0.12s">
+          <p class="hero-lead hero-enter" style="--enter-delay: 0.2s">
             A dedicated HR professional serving as Welfare Officer at AMANN Bangladesh Ltd. — committed to <strong>employee welfare</strong> and organisational growth.
           </p>
 
-          <p class="hero-meta reveal" style="--reveal-delay: 0.18s">
+          <p class="hero-meta hero-enter" style="--enter-delay: 0.28s">
             <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/>
                 <circle cx="12" cy="10" r="2.5"/>
               </svg>
@@ -2577,23 +4043,44 @@
             <span>PGD-HRM · MBA-HRM</span>
           </p>
 
-          <div class="hero-actions reveal" style="--reveal-delay: 0.24s">
+          <div class="hero-actions hero-enter" style="--enter-delay: 0.36s">
             <a class="btn btn-solid" href="#experience">
               View my experience
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M12 5v14M6 13l6 6 6-6"/>
               </svg>
             </a>
             <a class="link-arrow" href="#contact">
               Get in touch
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M7 17 17 7M9 7h8v8"/>
               </svg>
             </a>
           </div>
+
+          <div class="hero-social hero-enter" style="--enter-delay: 0.44s" aria-label="Connect on social media">
+            <span class="hero-social-label">Connect</span>
+            <div class="social-pills">
+              <a class="social-pill" href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-brand="linkedin" data-tooltip="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              </a>
+              <a class="social-pill" href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-brand="facebook" data-tooltip="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/></svg>
+              </a>
+              <a class="social-pill" href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-brand="instagram" data-tooltip="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a class="social-pill" href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="About.me" data-brand="aboutme" data-tooltip="About.me">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M18.5 7.5l1.5 1.5 2.5-2.5" stroke-width="1.6"/></svg>
+              </a>
+              <a class="social-pill" href="mailto:hr.arifuzzamanshaon@gmail.com" aria-label="Send email" data-brand="email" data-tooltip="Email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="hero-portrait reveal" style="--reveal-delay: 0.16s">
+        <div class="hero-portrait hero-enter hero-enter--scale" style="--enter-delay: 0.22s">
           <span class="orbit-badge" aria-hidden="true">
             <svg class="orbit-text" viewBox="0 0 120 120" focusable="false">
               <defs>
@@ -2633,17 +4120,17 @@
       </div>
 
       <div class="container">
-        <dl class="hero-facts reveal" style="--reveal-delay: 0.3s">
+        <dl class="hero-facts hero-enter" style="--enter-delay: 0.48s">
           <div class="fact">
-            <dt>9<span>+</span></dt>
+            <dt><span class="count-num" data-count="9">9</span><span class="fact-plus">+</span></dt>
             <dd>Years of professional experience</dd>
           </div>
           <div class="fact">
-            <dt>2</dt>
+            <dt><span class="count-num" data-count="2">2</span></dt>
             <dd>Organisations I have served</dd>
           </div>
           <div class="fact">
-            <dt>5</dt>
+            <dt><span class="count-num" data-count="5">5</span></dt>
             <dd>Academic milestones</dd>
           </div>
         </dl>
@@ -2770,8 +4257,8 @@
       <div class="container">
         <div class="exp-head reveal">
           <div>
-            <p class="eyebrow eyebrow--light">03 — Experience</p>
-            <h2 class="display display--light" id="experience-title">
+            <p class="eyebrow">03 — Experience</p>
+            <h2 class="display" id="experience-title">
               A career built around <em>people.</em>
             </h2>
           </div>
@@ -2781,7 +4268,7 @@
         </div>
 
         <div class="exp-grid reveal" style="--reveal-delay: 0.08s">
-          <article class="exp-card exp-card--current">
+          <article class="exp-card exp-card--current spotlight-card">
             <div class="exp-top">
               <span class="exp-status">
                 <span class="pulse-dot" aria-hidden="true"></span>
@@ -2805,7 +4292,7 @@
             </dl>
           </article>
 
-          <article class="exp-card exp-card--previous">
+          <article class="exp-card exp-card--previous spotlight-card">
             <div class="exp-top">
               <span class="exp-status exp-status--muted">Previous role</span>
               <span class="exp-no" aria-hidden="true">02</span>
@@ -2843,22 +4330,42 @@
             For professional enquiries or simply to connect, email is the quickest way to reach me. You’ll also find me on the platforms below.
           </p>
 
-          <div class="email-block">
-            <small>Email</small>
-            <div class="email-row">
-              <a class="email-link" href="mailto:hr.arifuzzamanshaon@gmail.com">hr.arifuzzamanshaon@gmail.com</a>
+          <div class="email-block spotlight-card">
+            <div class="email-block-head">
+              <span class="email-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+                Direct Email
+              </span>
+              <span class="availability-pill"><span class="pulse-dot" aria-hidden="true"></span>Quick reply</span>
+            </div>
+            <a class="email-link" href="mailto:hr.arifuzzamanshaon@gmail.com">hr.arifuzzamanshaon@gmail.com</a>
+            <div class="contact-actions">
+              <a class="btn btn-solid btn-sm" href="mailto:hr.arifuzzamanshaon@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Send email
+              </a>
               <button class="copy-btn" type="button" data-copy="hr.arifuzzamanshaon@gmail.com" aria-label="Copy email address to clipboard">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="9" y="9" width="11" height="11" rx="2.2"/>
                   <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
                 </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
                 <span class="copy-label" aria-live="polite">Copy email</span>
+              </button>
+              <button class="share-btn" type="button" id="shareProfileBtn" aria-label="Share portfolio link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+                </svg>
+                <span>Share</span>
               </button>
             </div>
           </div>
 
           <p class="contact-location">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/>
               <circle cx="12" cy="10" r="2.5"/>
             </svg>
@@ -2867,69 +4374,80 @@
         </div>
 
         <div class="contact-panel reveal" style="--reveal-delay: 0.12s">
-          <p class="panel-title">Find me online</p>
+          <div class="panel-head">
+            <p class="panel-title">Connect online</p>
+            <span class="panel-meta">4 channels</span>
+          </div>
 
-          <ul class="social-list">
-            <li>
-              <a class="social-row" href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+          <div class="social-bento" role="list">
+            <a class="social-card spotlight-card" role="listitem" data-brand="linkedin" href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+              <div class="social-card-top">
                 <span class="social-icon">
-                  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="" width="16" height="16" loading="lazy" decoding="async">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
                 </span>
-                <span class="social-text">
-                  <small>LinkedIn</small>
-                  <span class="social-name">/in/arifuzzamanshaon</span>
-                </span>
-                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M7 17 17 7M9 7h8v8"/>
                 </svg>
-              </a>
-            </li>
+              </div>
+              <div class="social-card-body">
+                <small>LinkedIn</small>
+                <span class="social-name">/in/arifuzzamanshaon</span>
+                <span class="social-desc">Career &amp; HR network</span>
+              </div>
+              <span class="social-card-cta">Connect</span>
+            </a>
 
-            <li>
-              <a class="social-row" href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+            <a class="social-card spotlight-card" role="listitem" data-brand="facebook" href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+              <div class="social-card-top">
                 <span class="social-icon">
-                  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="" width="16" height="16" loading="lazy" decoding="async">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/></svg>
                 </span>
-                <span class="social-text">
-                  <small>Facebook</small>
-                  <span class="social-name">Arifuzzaman Shaon</span>
-                </span>
-                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M7 17 17 7M9 7h8v8"/>
                 </svg>
-              </a>
-            </li>
+              </div>
+              <div class="social-card-body">
+                <small>Facebook</small>
+                <span class="social-name">Arifuzzaman Shaon</span>
+                <span class="social-desc">Updates &amp; community</span>
+              </div>
+              <span class="social-card-cta">Follow</span>
+            </a>
 
-            <li>
-              <a class="social-row" href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+            <a class="social-card spotlight-card" role="listitem" data-brand="instagram" href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+              <div class="social-card-top">
                 <span class="social-icon">
-                  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="" width="16" height="16" loading="lazy" decoding="async">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
                 </span>
-                <span class="social-text">
-                  <small>Instagram</small>
-                  <span class="social-name">@arifuzzamanshaon</span>
-                </span>
-                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M7 17 17 7M9 7h8v8"/>
                 </svg>
-              </a>
-            </li>
+              </div>
+              <div class="social-card-body">
+                <small>Instagram</small>
+                <span class="social-name">@arifuzzamanshaon</span>
+                <span class="social-desc">Photos &amp; stories</span>
+              </div>
+              <span class="social-card-cta">Follow</span>
+            </a>
 
-            <li>
-              <a class="social-row" href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+            <a class="social-card spotlight-card" role="listitem" data-brand="aboutme" href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer">
+              <div class="social-card-top">
                 <span class="social-icon">
-                  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/aboutdotme.svg" alt="" width="16" height="16" loading="lazy" decoding="async">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M18.5 7.5l1.5 1.5 2.5-2.5" stroke-width="1.6"/></svg>
                 </span>
-                <span class="social-text">
-                  <small>About.me</small>
-                  <span class="social-name">about.me/arifuzzamanshaon</span>
-                </span>
-                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <svg class="social-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                   <path d="M7 17 17 7M9 7h8v8"/>
                 </svg>
-              </a>
-            </li>
-          </ul>
+              </div>
+              <div class="social-card-body">
+                <small>About.me</small>
+                <span class="social-name">about.me/arifuzzamanshaon</span>
+                <span class="social-desc">Personal profile card</span>
+              </div>
+              <span class="social-card-cta">View card</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -2957,9 +4475,26 @@
 
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Arifuzzaman Shaon. All rights reserved.</p>
+        <div class="social-pills social-pills--footer" aria-label="Footer social links">
+          <a class="social-pill" href="https://www.linkedin.com/in/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" data-brand="linkedin">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </a>
+          <a class="social-pill" href="https://www.facebook.com/thearifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-brand="facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95Z"/></svg>
+          </a>
+          <a class="social-pill" href="https://www.instagram.com/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-brand="instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="social-pill" href="https://about.me/arifuzzamanshaon" target="_blank" rel="noopener noreferrer" aria-label="About.me" data-brand="aboutme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M18.5 7.5l1.5 1.5 2.5-2.5" stroke-width="1.6"/></svg>
+          </a>
+          <a class="social-pill" href="mailto:hr.arifuzzamanshaon@gmail.com" aria-label="Email" data-brand="email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
+          </a>
+        </div>
         <a class="back-top" href="#home">
           Back to top
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M12 19V5M6 11l6-6 6 6"/>
           </svg>
         </a>
@@ -2972,26 +4507,32 @@
   ====================================================== -->
   <nav class="mobile-dock" aria-label="Quick navigation">
     <a class="dock-link active" href="#home" aria-current="location">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-4.5V15a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6.5H4.5A1.5 1.5 0 0 1 3 20Z"/></svg>
       Home
     </a>
     <a class="dock-link" href="#about">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.5-3.8 4.4-5.5 7.5-5.5s6 1.7 7.5 5.5"/></svg>
       About
     </a>
     <a class="dock-link" href="#education">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5"/></svg>
       Education
     </a>
     <a class="dock-link" href="#experience">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 2 2V7M3 12.5h18"/></svg>
       Work
     </a>
     <a class="dock-link" href="#contact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/></svg>
       Contact
     </a>
   </nav>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+    <span id="toastText">Copied to clipboard</span>
+  </div>
 
   <!-- =====================================================
        INTERACTIONS
@@ -3011,14 +4552,99 @@
       var mainEl = document.getElementById("main");
       var footerEl = document.querySelector(".site-footer");
       var copyBtn = document.querySelector(".copy-btn");
+      var shareBtn = document.getElementById("shareProfileBtn");
+      var toastEl = document.getElementById("toast");
+      var toastTextEl = document.getElementById("toastText");
+      var orbitBadge = document.querySelector(".orbit-badge");
+      var expWatermark = document.querySelector(".exp-watermark");
       var yearEl = document.getElementById("year");
+      var themeColorMeta = document.getElementById("themeColorMeta");
+      var themeSwitchers = Array.prototype.slice.call(document.querySelectorAll(".theme-switcher"));
+      var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-set]"));
+      var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var toastTimer;
+      var themeAnimTimer;
 
       /* Keep the copyright year current */
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
 
-      /* Header state and reading progress */
+      /* Toast feedback helper */
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) {
+          return;
+        }
+        toastTextEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 2500);
+      }
+
+      /* 3-mode theme switcher (Light / Grey / Dark) */
+      var themeOrder = ["light", "grey", "dark"];
+      var themeMetaColors = {
+        light: "#f4f0e7",
+        grey: "#262a2c",
+        dark: "#0c1311"
+      };
+      var themeLabels = {
+        light: "Light mode",
+        grey: "Grey mode",
+        dark: "Dark mode"
+      };
+
+      function applyTheme(theme, announce) {
+        var next = themeOrder.indexOf(theme) !== -1 ? theme : "light";
+        var idx = themeOrder.indexOf(next);
+
+        if (announce && !prefersReducedMotion) {
+          root.classList.add("theme-anim");
+          window.clearTimeout(themeAnimTimer);
+          themeAnimTimer = window.setTimeout(function () {
+            root.classList.remove("theme-anim");
+          }, 500);
+        }
+
+        root.setAttribute("data-theme", next);
+
+        themeSwitchers.forEach(function (sw) {
+          sw.setAttribute("data-active-index", String(idx));
+        });
+
+        themeButtons.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-theme-set") === next ? "true" : "false");
+        });
+
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute("content", themeMetaColors[next]);
+        }
+
+        try {
+          localStorage.setItem("portfolio-theme", next);
+        } catch (e) {
+          /* Ignore storage errors */
+        }
+
+        if (announce) {
+          showToast("Switched to " + themeLabels[next]);
+        }
+      }
+
+      applyTheme(root.getAttribute("data-theme") || "light", false);
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetTheme = btn.getAttribute("data-theme-set");
+          if (targetTheme && targetTheme !== root.getAttribute("data-theme")) {
+            applyTheme(targetTheme, true);
+          }
+        });
+      });
+
+      /* Header state, reading progress & subtle scroll parallax */
       var ticking = false;
 
       function updateScrollUI() {
@@ -3032,6 +4658,19 @@
         if (progress) {
           var p = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
           progress.style.transform = "scaleX(" + p + ")";
+        }
+
+        if (!prefersReducedMotion) {
+          if (orbitBadge && y < 1200) {
+            orbitBadge.style.transform = "translate3d(0, " + (y * 0.06).toFixed(1) + "px, 0)";
+          }
+          if (expWatermark) {
+            var expRect = expWatermark.parentElement.getBoundingClientRect();
+            if (expRect.top < window.innerHeight && expRect.bottom > 0) {
+              var offset = (expRect.top / window.innerHeight) * -28;
+              expWatermark.style.transform = "translate3d(0, " + offset.toFixed(1) + "px, 0)";
+            }
+          }
         }
 
         ticking = false;
@@ -3206,8 +4845,10 @@
           if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(copyText).then(function () {
               showCopyState("Copied!", true);
+              showToast("Email copied to clipboard");
             }, function () {
               showCopyState("Copy failed", false);
+              showToast("Could not copy email");
             });
             return;
           }
@@ -3230,7 +4871,80 @@
           }
 
           showCopyState(copied ? "Copied!" : "Copy failed", copied);
+          if (copied) {
+            showToast("Email copied to clipboard");
+          }
         });
+      }
+
+      /* Share profile button */
+      if (shareBtn) {
+        shareBtn.addEventListener("click", function () {
+          var shareData = {
+            title: "Arifuzzaman Shaon — Welfare Officer & HR Professional",
+            text: "Portfolio of Arifuzzaman Shaon — Welfare Officer at AMANN Bangladesh Ltd.",
+            url: window.location.href
+          };
+
+          if (navigator.share) {
+            navigator.share(shareData).catch(function () {
+              /* User dismissed share dialog */
+            });
+            return;
+          }
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(window.location.href).then(function () {
+              showToast("Portfolio link copied");
+            }, function () {
+              showToast("Unable to copy link");
+            });
+          } else {
+            showToast("Link: " + window.location.href);
+          }
+        });
+      }
+
+      /* Interactive cursor spotlight sheen on cards */
+      if (!prefersReducedMotion) {
+        var spotlightCards = Array.prototype.slice.call(document.querySelectorAll(".spotlight-card"));
+        spotlightCards.forEach(function (card) {
+          card.addEventListener("pointermove", function (event) {
+            var rect = card.getBoundingClientRect();
+            var x = event.clientX - rect.left;
+            var y = event.clientY - rect.top;
+            card.style.setProperty("--mx", x + "px");
+            card.style.setProperty("--my", y + "px");
+          });
+        });
+      }
+
+      /* Smooth count-up animation for hero statistics */
+      var countNodes = Array.prototype.slice.call(document.querySelectorAll(".count-num[data-count]"));
+      function animateCount(node) {
+        var target = parseInt(node.getAttribute("data-count"), 10);
+        if (isNaN(target) || prefersReducedMotion) {
+          return;
+        }
+        var duration = 900;
+        var start = performance.now();
+        function frame(now) {
+          var t = Math.min((now - start) / duration, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          node.textContent = String(Math.round(target * eased));
+          if (t < 1) {
+            window.requestAnimationFrame(frame);
+          } else {
+            node.textContent = String(target);
+          }
+        }
+        window.requestAnimationFrame(frame);
+      }
+
+      if (countNodes.length) {
+        window.setTimeout(function () {
+          countNodes.forEach(animateCount);
+        }, 420);
       }
     })();
   </script>
